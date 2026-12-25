@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		02A8E6399585DF71E5CDDA21 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FCBFBD5F2D096A213BF17D /* Components.swift */; };
+		0356B83B1E27C547A5D06022 /* AICard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF3812E29CBB23B6360707F /* AICard.swift */; };
 		059D6FAE9679E54BB6516493 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9102F734D62A16FB29AA691B /* Localizable.xcstrings */; };
 		16C3A361C7A1BE5B0A990D79 /* insights.json in Resources */ = {isa = PBXBuildFile; fileRef = 430694E6D8BE40C82EBEECD9 /* insights.json */; };
 		16DBD18E27C1251DA76B6298 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5E54BCAA32C7AD71394D3 /* ResultView.swift */; };
@@ -17,11 +18,13 @@
 		8B0A498794EB9E015EE3786A /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0A55A58A2349A52491F54 /* PrivacyView.swift */; };
 		A22D7D67BF2C18CFFD9B64EE /* SajuLottoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */; };
 		BC58EECF1F46A5BAB97D6770 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 79547FFC562CE86023BFA8C5 /* PrivacyInfo.xcprivacy */; };
+		C625CCD313978D87A870D0D4 /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE1AC8353D7621B46204451 /* AIService.swift */; };
 		DECE53F8078CA914766BF63B /* InputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA128A8D97FAE66B713F699D /* InputView.swift */; };
 		E2C47027FFB347CF165AF198 /* SajuEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F5A4006D6199AD7010A040 /* SajuEngine.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		1DF3812E29CBB23B6360707F /* AICard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AICard.swift; sourceTree = "<group>"; };
 		41BB47F21D33F2AE7E0ED796 /* Paper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paper.swift; sourceTree = "<group>"; };
 		430694E6D8BE40C82EBEECD9 /* insights.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = insights.json; sourceTree = "<group>"; };
 		4629144C5CA9FF431BF415B5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -35,6 +38,7 @@
 		B4F5A4006D6199AD7010A040 /* SajuEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SajuEngine.swift; sourceTree = "<group>"; };
 		F3FCBFBD5F2D096A213BF17D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		FA128A8D97FAE66B713F699D /* InputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputView.swift; sourceTree = "<group>"; };
+		FFE1AC8353D7621B46204451 /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -63,6 +67,7 @@
 		8766C55E654D17A5B1EAED82 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				1DF3812E29CBB23B6360707F /* AICard.swift */,
 				F3FCBFBD5F2D096A213BF17D /* Components.swift */,
 				FA128A8D97FAE66B713F699D /* InputView.swift */,
 				41BB47F21D33F2AE7E0ED796 /* Paper.swift */,
@@ -75,6 +80,7 @@
 		90D72797B52B2285B9A4636F /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				FFE1AC8353D7621B46204451 /* AIService.swift */,
 				99B600707577BE3BAA3EC383 /* Calendars.swift */,
 				B4F5A4006D6199AD7010A040 /* SajuEngine.swift */,
 			);
@@ -170,6 +176,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0356B83B1E27C547A5D06022 /* AICard.swift in Sources */,
+				C625CCD313978D87A870D0D4 /* AIService.swift in Sources */,
 				7D664CEC75C15583D58E55BA /* Calendars.swift in Sources */,
 				02A8E6399585DF71E5CDDA21 /* Components.swift in Sources */,
 				DECE53F8078CA914766BF63B /* InputView.swift in Sources */,

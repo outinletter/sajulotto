@@ -30,6 +30,7 @@ struct ResultView: View {
                     RadarChart(distribution: report.distribution, progress: chartProgress)
                 }
                 insights
+                AICard(report: report)
                 Text("재미로 보는 콘텐츠이며 당첨이나 재정적 결과를 보장하지 않습니다.")
                     .font(.footnote)
                     .foregroundStyle(Paper.soft.opacity(0.65))
