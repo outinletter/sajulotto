@@ -19,14 +19,14 @@ val keyPasswordVal = localProperties.getProperty("RELEASE_KEY_PASSWORD") ?: "you
 
 android {
     namespace = "com.addvalue.sajulotto"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.addvalue.sajulotto"
         minSdk = 23
-        targetSdk = 35
-        versionCode = 2
-        versionName = "1.0"
+        targetSdk = 36
+        versionCode = 3
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         

@@ -1,0 +1,35 @@
+name: SajuLotto
+options:
+  developmentLanguage: ko
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+settings:
+  base:
+    DEVELOPMENT_TEAM: A7QB8PT33N
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "3"
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  SajuLotto:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources: [SajuLotto]
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: 사주로또
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        WorkerURL: $(WORKER_URL)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.addvalue.sajulotto
+        TARGETED_DEVICE_FAMILY: "1,2"

@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+.DS_Store
+xcuserdata/
+.build/
+.swiftpm/
+Config/Secrets.xcconfig

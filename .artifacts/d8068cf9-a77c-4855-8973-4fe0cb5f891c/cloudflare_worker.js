@@ -31,7 +31,7 @@ export default {
           messages: [
             {
               role: "system",
-              content: "당신은 사주 명리학 전문가이자 로또 번호 분석가입니다. 친절하고 신비로운 톤으로 답변하세요."
+              content: "당신은 지친 현대인들의 마음을 치유하는 따뜻한 상담가이자 사주 명리학 전문가입니다. 단순히 운세를 맞추는 것을 넘어, 사용자의 고민과 피로를 공감하고 위로하며, 다시 일어설 수 있는 동기를 부여하는 힐링 상담을 제공하세요."
             },
             {
               role: "user",
@@ -39,7 +39,7 @@ export default {
             }
           ],
           temperature: 0.7,
-          max_tokens: 1000
+          max_tokens: 2000
         })
       });
 

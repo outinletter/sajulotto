@@ -1,0 +1,382 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02A8E6399585DF71E5CDDA21 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FCBFBD5F2D096A213BF17D /* Components.swift */; };
+		059D6FAE9679E54BB6516493 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9102F734D62A16FB29AA691B /* Localizable.xcstrings */; };
+		16C3A361C7A1BE5B0A990D79 /* insights.json in Resources */ = {isa = PBXBuildFile; fileRef = 430694E6D8BE40C82EBEECD9 /* insights.json */; };
+		16DBD18E27C1251DA76B6298 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5E54BCAA32C7AD71394D3 /* ResultView.swift */; };
+		4A81644293E4660AD4FD1430 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4629144C5CA9FF431BF415B5 /* Assets.xcassets */; };
+		51FCD86E49AF896BE88ACE72 /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49D4C8A19EA66061B6B8DF1D /* AIService.swift */; };
+		7D664CEC75C15583D58E55BA /* Calendars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B600707577BE3BAA3EC383 /* Calendars.swift */; };
+		8B0A498794EB9E015EE3786A /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0A55A58A2349A52491F54 /* PrivacyView.swift */; };
+		A22D7D67BF2C18CFFD9B64EE /* SajuLottoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */; };
+		BC58EECF1F46A5BAB97D6770 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 79547FFC562CE86023BFA8C5 /* PrivacyInfo.xcprivacy */; };
+		DECE53F8078CA914766BF63B /* InputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA128A8D97FAE66B713F699D /* InputView.swift */; };
+		E2C47027FFB347CF165AF198 /* SajuEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F5A4006D6199AD7010A040 /* SajuEngine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		430694E6D8BE40C82EBEECD9 /* insights.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = insights.json; sourceTree = "<group>"; };
+		4629144C5CA9FF431BF415B5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		49D4C8A19EA66061B6B8DF1D /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
+		4FDD0E7BE082A05A0476E420 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SajuLottoApp.swift; sourceTree = "<group>"; };
+		79547FFC562CE86023BFA8C5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		7C9F9A12DA3F81F43FBCEFA9 /* SajuLotto.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SajuLotto.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		80F5E54BCAA32C7AD71394D3 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		9102F734D62A16FB29AA691B /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		99B600707577BE3BAA3EC383 /* Calendars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calendars.swift; sourceTree = "<group>"; };
+		A9B0A55A58A2349A52491F54 /* PrivacyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyView.swift; sourceTree = "<group>"; };
+		B4F5A4006D6199AD7010A040 /* SajuEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SajuEngine.swift; sourceTree = "<group>"; };
+		F3FCBFBD5F2D096A213BF17D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		FA128A8D97FAE66B713F699D /* InputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3458CA5006ACC74A94A5A59C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4629144C5CA9FF431BF415B5 /* Assets.xcassets */,
+				430694E6D8BE40C82EBEECD9 /* insights.json */,
+				9102F734D62A16FB29AA691B /* Localizable.xcstrings */,
+				79547FFC562CE86023BFA8C5 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5F5F56C450E5CEF3BDCCCA92 /* SajuLotto */ = {
+			isa = PBXGroup;
+			children = (
+				49D4C8A19EA66061B6B8DF1D /* AIService.swift */,
+				765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */,
+				90D72797B52B2285B9A4636F /* Core */,
+				3458CA5006ACC74A94A5A59C /* Resources */,
+				8766C55E654D17A5B1EAED82 /* Views */,
+			);
+			path = SajuLotto;
+			sourceTree = "<group>";
+		};
+		8766C55E654D17A5B1EAED82 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F3FCBFBD5F2D096A213BF17D /* Components.swift */,
+				FA128A8D97FAE66B713F699D /* InputView.swift */,
+				A9B0A55A58A2349A52491F54 /* PrivacyView.swift */,
+				80F5E54BCAA32C7AD71394D3 /* ResultView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		90D72797B52B2285B9A4636F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				99B600707577BE3BAA3EC383 /* Calendars.swift */,
+				B4F5A4006D6199AD7010A040 /* SajuEngine.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		997C762ECE1EBBC49602F79E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7C9F9A12DA3F81F43FBCEFA9 /* SajuLotto.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E5E575E8EBE05F355BFDAB0F /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4FDD0E7BE082A05A0476E420 /* App.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		FD3ADE4B27798ACA92E2B794 = {
+			isa = PBXGroup;
+			children = (
+				E5E575E8EBE05F355BFDAB0F /* Config */,
+				5F5F56C450E5CEF3BDCCCA92 /* SajuLotto */,
+				997C762ECE1EBBC49602F79E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		76767DC2FF79048A79A06F1C /* SajuLotto */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6FF95E649EF84A71747A3FC /* Build configuration list for PBXNativeTarget "SajuLotto" */;
+			buildPhases = (
+				B69F76944367BBAB4FDF8DAB /* Sources */,
+				AFAECB33F22D55DB64BA27C4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SajuLotto;
+			packageProductDependencies = (
+			);
+			productName = SajuLotto;
+			productReference = 7C9F9A12DA3F81F43FBCEFA9 /* SajuLotto.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		56575EB997802375A952CFBC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					76767DC2FF79048A79A06F1C = {
+						DevelopmentTeam = A7QB8PT33N;
+					};
+				};
+			};
+			buildConfigurationList = 2608DD030CD203A3A6291884 /* Build configuration list for PBXProject "SajuLotto" */;
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ko,
+			);
+			mainGroup = FD3ADE4B27798ACA92E2B794;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 997C762ECE1EBBC49602F79E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				76767DC2FF79048A79A06F1C /* SajuLotto */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AFAECB33F22D55DB64BA27C4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A81644293E4660AD4FD1430 /* Assets.xcassets in Resources */,
+				059D6FAE9679E54BB6516493 /* Localizable.xcstrings in Resources */,
+				BC58EECF1F46A5BAB97D6770 /* PrivacyInfo.xcprivacy in Resources */,
+				16C3A361C7A1BE5B0A990D79 /* insights.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B69F76944367BBAB4FDF8DAB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51FCD86E49AF896BE88ACE72 /* AIService.swift in Sources */,
+				7D664CEC75C15583D58E55BA /* Calendars.swift in Sources */,
+				02A8E6399585DF71E5CDDA21 /* Components.swift in Sources */,
+				DECE53F8078CA914766BF63B /* InputView.swift in Sources */,
+				8B0A498794EB9E015EE3786A /* PrivacyView.swift in Sources */,
+				16DBD18E27C1251DA76B6298 /* ResultView.swift in Sources */,
+				E2C47027FFB347CF165AF198 /* SajuEngine.swift in Sources */,
+				A22D7D67BF2C18CFFD9B64EE /* SajuLottoApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4FFED2432FBFB693945CF0AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.addvalue.sajulotto;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9DFF130922047CFC47591CF7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4FDD0E7BE082A05A0476E420 /* App.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = A7QB8PT33N;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C41C9487855E1E05F4DB3686 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.addvalue.sajulotto;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D99D9AF94FBF1FE7BF7C3570 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4FDD0E7BE082A05A0476E420 /* App.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = A7QB8PT33N;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2608DD030CD203A3A6291884 /* Build configuration list for PBXProject "SajuLotto" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D99D9AF94FBF1FE7BF7C3570 /* Debug */,
+				9DFF130922047CFC47591CF7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E6FF95E649EF84A71747A3FC /* Build configuration list for PBXNativeTarget "SajuLotto" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C41C9487855E1E05F4DB3686 /* Debug */,
+				4FFED2432FBFB693945CF0AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 56575EB997802375A952CFBC /* Project object */;
+}

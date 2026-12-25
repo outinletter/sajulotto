@@ -1,6 +1,8 @@
 package com.addvalue.sajulotto
 
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -85,6 +87,25 @@ class SajuBridge(private val webView: WebView) {
                 webView.evaluateJavascript("javascript:$callbackName($quotedResult)", null)
             }
         }
+    }
+
+    @JavascriptInterface
+    fun openPrivacyPolicy() {
+        webView.post {
+            webView.loadUrl("file:///android_asset/privacy.html")
+        }
+    }
+
+    @JavascriptInterface
+    fun reportAIContent() {
+        val subject = Uri.encode("[SajuLotto] AI 생성 결과 신고")
+        val body = Uri.encode("문제가 된 AI 결과와 신고 사유를 적어주세요.\n\n신고 내용:")
+        openExternalUrl("mailto:outinletter@daum.net?subject=$subject&body=$body")
+    }
+
+    private fun openExternalUrl(url: String) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        webView.context.startActivity(intent)
     }
 
     private fun callWorkerAPI(prompt: String): String {
