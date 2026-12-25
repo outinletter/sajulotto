@@ -14,6 +14,7 @@
 		19ACDF2E0564D61F3E649F28 /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662601DE17BA09D8F07D13F8 /* Glass.swift */; };
 		4A81644293E4660AD4FD1430 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4629144C5CA9FF431BF415B5 /* Assets.xcassets */; };
 		7D664CEC75C15583D58E55BA /* Calendars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B600707577BE3BAA3EC383 /* Calendars.swift */; };
+		889AB307CF6F626090225E09 /* Paper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41BB47F21D33F2AE7E0ED796 /* Paper.swift */; };
 		8B0A498794EB9E015EE3786A /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0A55A58A2349A52491F54 /* PrivacyView.swift */; };
 		A22D7D67BF2C18CFFD9B64EE /* SajuLottoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */; };
 		BC58EECF1F46A5BAB97D6770 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 79547FFC562CE86023BFA8C5 /* PrivacyInfo.xcprivacy */; };
@@ -22,6 +23,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		41BB47F21D33F2AE7E0ED796 /* Paper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paper.swift; sourceTree = "<group>"; };
 		430694E6D8BE40C82EBEECD9 /* insights.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = insights.json; sourceTree = "<group>"; };
 		4629144C5CA9FF431BF415B5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		662601DE17BA09D8F07D13F8 /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
@@ -66,6 +68,7 @@
 				F3FCBFBD5F2D096A213BF17D /* Components.swift */,
 				662601DE17BA09D8F07D13F8 /* Glass.swift */,
 				FA128A8D97FAE66B713F699D /* InputView.swift */,
+				41BB47F21D33F2AE7E0ED796 /* Paper.swift */,
 				A9B0A55A58A2349A52491F54 /* PrivacyView.swift */,
 				80F5E54BCAA32C7AD71394D3 /* ResultView.swift */,
 			);
@@ -174,6 +177,7 @@
 				02A8E6399585DF71E5CDDA21 /* Components.swift in Sources */,
 				19ACDF2E0564D61F3E649F28 /* Glass.swift in Sources */,
 				DECE53F8078CA914766BF63B /* InputView.swift in Sources */,
+				889AB307CF6F626090225E09 /* Paper.swift in Sources */,
 				8B0A498794EB9E015EE3786A /* PrivacyView.swift in Sources */,
 				16DBD18E27C1251DA76B6298 /* ResultView.swift in Sources */,
 				E2C47027FFB347CF165AF198 /* SajuEngine.swift in Sources */,

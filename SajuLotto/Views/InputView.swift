@@ -29,6 +29,8 @@ struct InputView: View {
     @AppStorage("longitude") private var longitude = 127.02
     @AppStorage("hourSlot") private var hourSlot = -1
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var floating = false
     @State private var report: SajuReport?
     @State private var errorMessage: String?
     @State private var showsPrivacy = false
@@ -38,36 +40,32 @@ struct InputView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 22) {
+                VStack(spacing: 24) {
                     header
-                    fields
-                    Button(action: submit) {
-                        Label("번호 뽑기", systemImage: "sparkles")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity, minHeight: 36)
-                    }
-                    .buttonStyle(.glassProminent)
-                    .controlSize(.extraLarge)
-                    .foregroundStyle(birth.count == 8 ? Color.black : Color.secondary)
-                    .disabled(birth.count != 8)
+                    card
                     VStack(spacing: 0) {
                         Text("재미로 보는 콘텐츠 · 당첨을 보장하지 않습니다")
                         Button("개인정보 처리방침") { showsPrivacy = true }
+                            .foregroundStyle(Paper.accentText)
+                            .underline()
                             .frame(minHeight: 44)
                     }
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Paper.soft.opacity(0.7))
                 }
-                .padding(20)
-                .frame(maxWidth: 480)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 24)
+                .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .background { CosmicBackground() }
+            .background { PaperBackground() }
+            .foregroundStyle(Paper.soft)
+            .tint(Paper.accent)
+            .environment(\.colorScheme, .light)
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("처음")
             .toolbarVisibility(.hidden, for: .navigationBar)
-            .navigationDestination(item: $report) { ResultView(report: $0) }
+            .navigationDestination(item: $report) { ResultView(report: $0).environment(\.colorScheme, .dark).tint(Color.accentColor) }
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -85,37 +83,82 @@ struct InputView: View {
             }
             .sensoryFeedback(.impact, trigger: submitCount)
         }
+        .preferredColorScheme(report == nil ? .light : .dark)
     }
 
     private var header: some View {
-        VStack(spacing: 14) {
-            Sphere(color: Color(red: 0.62, green: 0.42, blue: 0.98))
-                .frame(width: 104, height: 104)
-                .overlay {
-                    Text("運")
-                        .font(.system(size: 48, weight: .black, design: .serif))
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.35), radius: 3, y: 2)
-                }
+        VStack(spacing: 8) {
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 96, height: 96)
+                .clipShape(.rect(cornerRadius: 24))
+                .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(Paper.accent.opacity(0.2), lineWidth: 2) }
+                .shadow(color: Paper.soft.opacity(0.08), radius: 4, y: 2)
+                .padding(.bottom, 16)
                 .accessibilityHidden(true)
-            Text("천기누설")
+            Text("✧ 천 기 누 설 ✧")
+                .font(.system(.caption, design: .serif, weight: .bold))
+                .tracking(2)
+                .foregroundStyle(Paper.accent)
+                .accessibilityLabel("천기누설")
+            Text("사주와 로또의 만남")
                 .font(.system(.largeTitle, design: .serif, weight: .black))
-            Text("사주로 고르는 이번 주 번호")
+                .minimumScaleFactor(0.7)
+                .lineLimit(1)
+                .padding(.bottom, 8)
+            Text("이번 주 행운의 정점을 찾아 최적의 번호를 도출합니다.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Paper.soft.opacity(0.8))
         }
-        .padding(.top, 12)
-        .accessibilityElement(children: .combine)
+        .multilineTextAlignment(.center)
+        .offset(y: floating ? -8 : 0)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 3).repeatForever(autoreverses: true)) { floating = true }
+        }
+    }
+
+    private var card: some View {
+        VStack(spacing: 20) {
+            VStack(spacing: 4) {
+                Text("운명의 정보 입력")
+                    .font(.system(.title3, design: .serif, weight: .bold))
+                    .foregroundStyle(Paper.accent)
+                    .accessibilityAddTraits(.isHeader)
+                Text("태어난 시각이 정확할수록 좋습니다.")
+                    .font(.caption)
+                    .foregroundStyle(Paper.soft.opacity(0.65))
+            }
+            fields
+            Button(action: submit) {
+                Text("분석 및 번호 생성 ☯")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(LinearGradient(colors: [Paper.accent, Paper.accentDeep], startPoint: .topLeading, endPoint: .bottomTrailing),
+                                in: .rect(cornerRadius: 14))
+                    .shadow(color: Paper.accent.opacity(0.25), radius: 8, y: 4)
+            }
+            .buttonStyle(PressButtonStyle())
+            .disabled(birth.count != 8)
+            .opacity(birth.count == 8 ? 1 : 0.55)
+        }
+        .padding(22)
+        .background(.white.opacity(0.85), in: .rect(cornerRadius: 18))
+        .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Paper.accent.opacity(0.3)) }
+        .shadow(color: Paper.soft.opacity(0.05), radius: 10, y: 4)
     }
 
     private var fields: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 12) {
             TextField("생년월일 8자리", text: $birth)
                 .keyboardType(.numberPad)
                 .focused($focused)
-                .font(.system(.title, design: .rounded, weight: .bold))
+                .font(.system(.title2, design: .rounded, weight: .bold))
                 .multilineTextAlignment(.center)
                 .frame(minHeight: 52)
+                .inputField()
                 .accessibilityLabel("생년월일 8자리, 예 19950512")
                 .onChange(of: birth) { _, value in
                     let digits = String(value.filter(\.isNumber).prefix(8))
@@ -125,34 +168,38 @@ struct InputView: View {
                 ForEach(CalendarKind.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
-            Divider()
-            row("태어난 시", "clock") {
-                Picker("태어난 시", selection: $hourSlot) {
-                    Text("모름").tag(-1)
-                    ForEach(hourNames.indices, id: \.self) { Text(hourNames[$0]).tag($0) }
+            VStack(spacing: 0) {
+                row("태어난 시", "clock") {
+                    Picker("태어난 시", selection: $hourSlot) {
+                        Text("모름").tag(-1)
+                        ForEach(hourNames.indices, id: \.self) { Text(hourNames[$0]).tag($0) }
+                    }
+                }
+                Divider()
+                row("지역", "mappin.and.ellipse") {
+                    Picker("지역", selection: $longitude) {
+                        ForEach(City.all) { Text($0.name).tag($0.longitude) }
+                    }
+                }
+                Divider()
+                row("이름", "person") {
+                    TextField("선택 입력", text: $name)
+                        .focused($focused)
+                        .textContentType(.name)
+                        .multilineTextAlignment(.trailing)
+                        .padding(.trailing, 12)
                 }
             }
-            row("지역", "mappin.and.ellipse") {
-                Picker("지역", selection: $longitude) {
-                    ForEach(City.all) { Text($0.name).tag($0.longitude) }
-                }
-            }
-            row("이름", "person") {
-                TextField("선택 입력", text: $name)
-                    .focused($focused)
-                    .textContentType(.name)
-                    .multilineTextAlignment(.trailing)
-                    .padding(.trailing, 12)
-            }
+            .padding(.leading, 14)
+            .padding(.trailing, 4)
+            .inputField()
         }
-        .padding(18)
-        .glassPanel()
     }
 
     private func row(_ title: String, _ systemImage: String, @ViewBuilder content: () -> some View) -> some View {
         HStack {
             Label(title, systemImage: systemImage)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Paper.accentText)
                 .accessibilityHidden(true)
             Spacer(minLength: 12)
             content()
