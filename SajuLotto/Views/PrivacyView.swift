@@ -29,8 +29,7 @@ struct PrivacyView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background { CosmicBackground() }
-            .environment(\.colorScheme, .dark)
+            .background { PaperBackground() }
             .navigationTitle("개인정보 처리방침")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

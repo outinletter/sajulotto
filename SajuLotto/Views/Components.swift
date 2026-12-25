@@ -2,49 +2,57 @@ import SwiftUI
 
 struct Card<Content: View>: View {
     let title: String
-    let systemImage: String
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label(title, systemImage: systemImage)
-                .font(.headline)
-                .foregroundStyle(.tint)
+            Text(title)
+                .font(.system(.headline, design: .serif, weight: .bold))
+                .foregroundStyle(Paper.accentText)
+                .frame(maxWidth: .infinity)
                 .accessibilityAddTraits(.isHeader)
             content
         }
-        .padding(18)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassPanel()
+        .background(.white, in: .rect(cornerRadius: 18))
+        .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Paper.accent.opacity(0.35)) }
+        .shadow(color: Paper.soft.opacity(0.05), radius: 10, y: 4)
     }
 }
 
+/// 금테를 두른 오방색 번호
 struct LottoBall: View {
     let number: Int?
 
     private var color: Color {
-        guard let number else { return Color(white: 0.45) }
+        guard let number else { return Color(red: 0.76, green: 0.71, blue: 0.67) }
         return switch number {
-        case ...10: Color(red: 0.96, green: 0.68, blue: 0.10)
-        case ...20: Color(red: 0.16, green: 0.48, blue: 0.95)
-        case ...30: Color(red: 0.93, green: 0.24, blue: 0.40)
-        case ...40: Color(red: 0.47, green: 0.42, blue: 0.68)
-        default: Color(red: 0.13, green: 0.68, blue: 0.48)
+        case ...10: Color(red: 0xB9 / 255, green: 0x86 / 255, blue: 0x3C / 255)
+        case ...20: Color(red: 0x4F / 255, green: 0x72 / 255, blue: 0x96 / 255)
+        case ...30: Color(red: 0xA9 / 255, green: 0x55 / 255, blue: 0x4A / 255)
+        case ...40: Color(red: 0x6F / 255, green: 0x64 / 255, blue: 0x78 / 255)
+        default: Color(red: 0x5E / 255, green: 0x7D / 255, blue: 0x5A / 255)
         }
     }
 
     var body: some View {
-        Sphere(color: color)
+        Circle()
+            .fill(color)
+            .overlay { Circle().strokeBorder(Paper.accent, lineWidth: 1.5) }
+            .padding(3)
+            .overlay { Circle().strokeBorder(Paper.accent, lineWidth: 1.2) }
             .overlay {
                 Text(number.map { String(format: "%02d", $0) } ?? "?")
-                    .font(.system(.callout, design: .rounded, weight: .heavy))
-                    .minimumScaleFactor(0.6)
+                    .font(.system(.body, design: .serif, weight: .heavy))
+                    .minimumScaleFactor(0.5)
                     .lineLimit(1)
                     .foregroundStyle(.white)
-                    .shadow(color: .black.opacity(0.45), radius: 1.5, y: 1)
+                    .padding(6)
                     .contentTransition(.numericText())
             }
-            .frame(maxWidth: 48)
+            .aspectRatio(1, contentMode: .fit)
+            .frame(maxWidth: 46)
     }
 }
 
@@ -73,8 +81,8 @@ struct RadarChart: View {
                 let count = distribution[Element.allCases[index]] ?? 0
                 return min(max(Double(count) * 12.5 + 10, 15), 100) / 100 * progress
             }
-            context.fill(shape, with: .color(.accentColor.opacity(0.25)))
-            context.stroke(shape, with: .color(.accentColor), lineWidth: 2)
+            context.fill(shape, with: .color(Paper.accent.opacity(0.25)))
+            context.stroke(shape, with: .color(Paper.accent), lineWidth: 2)
             for element in Element.allCases {
                 context.draw(Text("\(element.korean)(\(element.hanja))").font(.footnote.bold()),
                              at: point(element.rawValue, 1 + 20 / radius))

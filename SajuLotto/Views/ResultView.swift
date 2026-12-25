@@ -26,20 +26,22 @@ struct ResultView: View {
                 header
                 numbers
                 pillars
-                Card(title: "금주 오행 기운 하모니도", systemImage: "pentagon") {
+                Card(title: "금주 오행 기운 하모니도") {
                     RadarChart(distribution: report.distribution, progress: chartProgress)
                 }
                 insights
                 Text("재미로 보는 콘텐츠이며 당첨이나 재정적 결과를 보장하지 않습니다.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Paper.soft.opacity(0.65))
             }
             .padding(16)
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
         }
         .scrollIndicators(.hidden)
-        .background { CosmicBackground() }
+        .background { PaperBackground() }
+        .foregroundStyle(Paper.soft)
+        .tint(Paper.accentText)
         .navigationTitle("행운 보고서")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -50,30 +52,33 @@ struct ResultView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 8) {
+            Text("✧ 천 기 누 설 ✧")
+                .font(.system(.caption, design: .serif, weight: .bold))
+                .foregroundStyle(Paper.accentText)
+                .accessibilityLabel("천기누설")
             Text("\(report.input.name)님의 행운 보고서")
-                .font(.system(.title2, design: .serif, weight: .bold))
-            Text("금주 최고의 행운일")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text("\(report.luckyWeekday) (\(report.luckyDateString))")
-                .font(.title3.bold())
-                .foregroundStyle(.tint)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
-                .glassEffect(.regular, in: .capsule)
+                .font(.system(.title2, design: .serif, weight: .black))
+            Text("\(report.luckyWeekday) · \(report.luckyDate.formatted(.dateTime.month().day().locale(Locale(identifier: "ko_KR"))))")
+                .font(.system(.subheadline, design: .serif, weight: .bold))
+                .foregroundStyle(Paper.accentText)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 7)
+                .overlay { Capsule().strokeBorder(Paper.accent) }
+                .accessibilityLabel("금주 최고의 행운일 \(report.luckyWeekday) \(report.luckyDateString)")
         }
         .multilineTextAlignment(.center)
         .padding(.vertical, 8)
     }
 
     private var numbers: some View {
-        Card(title: "\(report.luckyWeekday) 행운의 조합", systemImage: "sparkles") {
+        Card(title: "\(report.luckyWeekday) 행운의 조합") {
             ForEach(Array(report.numberSets.enumerated()), id: \.offset) { row, set in
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(spacing: 10) {
+                    Rectangle().fill(Paper.accent.opacity(0.3)).frame(height: 1)
                     Text(setNames[row])
                         .font(.caption.bold())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Paper.soft.opacity(0.65))
                     HStack(spacing: 6) {
                         ForEach(Array(set.enumerated()), id: \.offset) { column, number in
                             let visible = row * 6 + column < revealed
@@ -91,16 +96,16 @@ struct ResultView: View {
     }
 
     private var pillars: some View {
-        Card(title: "사주 명식 & 오행 분포", systemImage: "square.grid.4x3.fill") {
+        Card(title: "사주 명식 & 오행 분포") {
             HStack(alignment: .top) {
                 ForEach(Array(zip(["년주", "월주", "일주", "시주"], report.pillars)), id: \.0) { title, pillar in
                     VStack(spacing: 6) {
-                        Text(title).font(.caption).foregroundStyle(.secondary)
+                        Text(title).font(.caption).foregroundStyle(Paper.soft.opacity(0.65))
                         Text("\(pillar.stem)\n\(pillar.branch)")
                             .font(.system(.largeTitle, design: .serif, weight: .bold))
                         Text(pillar.stemKorean + pillar.branchKorean)
                             .font(.caption.bold())
-                            .foregroundStyle(.tint)
+                            .foregroundStyle(Paper.accentText)
                     }
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
@@ -112,7 +117,7 @@ struct ResultView: View {
                 ForEach(Element.allCases, id: \.self) { element in
                     VStack(spacing: 4) {
                         Text(element.hanja).font(.headline)
-                        Text("\(report.distribution[element] ?? 0)").font(.title3.bold()).foregroundStyle(.tint)
+                        Text("\(report.distribution[element] ?? 0)").font(.title3.bold()).foregroundStyle(Paper.accentText)
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)
@@ -125,15 +130,15 @@ struct ResultView: View {
     @ViewBuilder
     private var insights: some View {
         if let insight = Insight.all[report.tenGod] {
-            Card(title: "행운 요일의 기류", systemImage: "book") {
+            Card(title: "행운 요일의 기류") {
                 Text(insight.name).font(.subheadline.bold())
                 Text(insight.flow)
                 Text("이번 주 7일 중 **\(report.luckyWeekday)**은 \(report.input.name)님의 일간과 **\(report.tenGod)**의 합을 이루는 날입니다. 일지와의 관계는 **\(report.relation.type)**(\(report.relation.label))입니다.")
             }
-            Card(title: "재물운 포인트", systemImage: "wonsign.circle") {
+            Card(title: "재물운 포인트") {
                 Text(insight.wealth)
             }
-            Card(title: "행운을 부르는 비결", systemImage: "leaf") {
+            Card(title: "행운을 부르는 비결") {
                 Text(insight.secret)
             }
         }

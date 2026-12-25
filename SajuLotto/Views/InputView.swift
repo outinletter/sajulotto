@@ -61,11 +61,10 @@ struct InputView: View {
             .background { PaperBackground() }
             .foregroundStyle(Paper.soft)
             .tint(Paper.accent)
-            .environment(\.colorScheme, .light)
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("처음")
             .toolbarVisibility(.hidden, for: .navigationBar)
-            .navigationDestination(item: $report) { ResultView(report: $0).environment(\.colorScheme, .dark).tint(Color.accentColor) }
+            .navigationDestination(item: $report) { ResultView(report: $0) }
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -83,7 +82,7 @@ struct InputView: View {
             }
             .sensoryFeedback(.impact, trigger: submitCount)
         }
-        .preferredColorScheme(report == nil ? .light : .dark)
+        .preferredColorScheme(.light)
     }
 
     private var header: some View {
