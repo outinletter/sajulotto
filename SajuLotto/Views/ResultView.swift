@@ -17,6 +17,8 @@ struct ResultView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var revealed = 0
     @State private var chartProgress = 0.0
+    @State private var readingDone = false
+    @State private var numbersVisible = false
 
     private let setNames = ["A · 기운 보완형", "B · 기운 집중형", "C · 우주 동조형", "D · 천지 순항형", "E · 길성 수호형"]
 
@@ -24,13 +26,16 @@ struct ResultView: View {
         ScrollView {
             VStack(spacing: 16) {
                 header
+                AICard(report: report) {
+                    withAnimation(reduceMotion ? nil : .smooth) { readingDone = true }
+                }
                 numbers
+                    .onScrollVisibilityChange(threshold: 0.2) { numbersVisible = $0 }
                 pillars
                 Card(title: "금주 오행 기운 하모니도") {
                     RadarChart(distribution: report.distribution, progress: chartProgress)
                 }
                 insights
-                AICard(report: report)
                 Text("재미로 보는 콘텐츠이며 당첨이나 재정적 결과를 보장하지 않습니다.")
                     .font(.footnote)
                     .foregroundStyle(Paper.soft.opacity(0.65))
@@ -46,9 +51,17 @@ struct ResultView: View {
         .navigationTitle("행운 보고서")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ShareLink(item: shareText)
+            if readingDone {
+                ShareLink(item: shareText)
+            }
         }
-        .task { await reveal() }
+        .task {
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.5)) { chartProgress = 1 }
+        }
+        // 풀이가 끝나고 번호 카드가 화면에 보일 때 생성 애니메이션을 시작한다.
+        .task(id: readingDone && numbersVisible) {
+            if readingDone && numbersVisible { await reveal() }
+        }
         .sensoryFeedback(.success, trigger: revealed) { _, new in new == 30 }
     }
 
@@ -74,24 +87,31 @@ struct ResultView: View {
 
     private var numbers: some View {
         Card(title: "\(report.luckyWeekday) 행운의 조합") {
-            ForEach(Array(report.numberSets.enumerated()), id: \.offset) { row, set in
-                VStack(spacing: 10) {
-                    Rectangle().fill(Paper.accent.opacity(0.3)).frame(height: 1)
-                    Text(setNames[row])
-                        .font(.caption.bold())
-                        .foregroundStyle(Paper.soft.opacity(0.65))
-                    HStack(spacing: 6) {
-                        ForEach(Array(set.enumerated()), id: \.offset) { column, number in
-                            let visible = row * 6 + column < revealed
-                            LottoBall(number: visible ? number : nil)
-                                .scaleEffect(visible || reduceMotion ? 1 : 0.85)
+            if !readingDone {
+                Label("AI 사주 풀이가 끝나면 번호를 생성합니다", systemImage: "hourglass")
+                    .font(.subheadline)
+                    .foregroundStyle(Paper.soft.opacity(0.65))
+                    .frame(maxWidth: .infinity, minHeight: 80)
+            } else {
+                ForEach(Array(report.numberSets.enumerated()), id: \.offset) { row, set in
+                    VStack(spacing: 10) {
+                        Rectangle().fill(Paper.accent.opacity(0.3)).frame(height: 1)
+                        Text(setNames[row])
+                            .font(.caption.bold())
+                            .foregroundStyle(Paper.soft.opacity(0.65))
+                        HStack(spacing: 6) {
+                            ForEach(Array(set.enumerated()), id: \.offset) { column, number in
+                                let visible = row * 6 + column < revealed
+                                LottoBall(number: visible ? number : nil)
+                                    .scaleEffect(visible || reduceMotion ? 1 : 0.85)
+                            }
                         }
+                        .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("조합 \(setNames[row])")
+                    .accessibilityValue(set.map(String.init).joined(separator: ", "))
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("조합 \(setNames[row])")
-                .accessibilityValue(set.map(String.init).joined(separator: ", "))
             }
         }
     }
@@ -154,11 +174,9 @@ struct ResultView: View {
 
     private func reveal() async {
         if reduceMotion {
-            chartProgress = 1
             revealed = 30
             return
         }
-        withAnimation(.smooth(duration: 0.5)) { chartProgress = 1 }
         while revealed < 30 {
             try? await Task.sleep(for: .milliseconds(70))
             if Task.isCancelled { return }

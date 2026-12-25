@@ -22,9 +22,18 @@ enum AIService {
         let luckyDay, luckyDate, tenGod, relationType, relationLabel: String
     }
 
-    private struct Reply: Decodable { let text: String }
+    /// Workers AI 스트림 한 조각. 모델에 따라 두 형식 중 하나로 온다.
+    private struct Chunk: Decodable {
+        struct Choice: Decodable {
+            struct Delta: Decodable { let content: String? }
+            let delta: Delta?
+        }
+        let choices: [Choice]?
+        let response: String?
+    }
 
-    static func analysis(for report: SajuReport) async throws -> String {
+    static func analysis(for report: SajuReport,
+                         onText: @MainActor @Sendable (String) -> Void) async throws -> String {
         let query = Query(
             pillars: report.pillars.map { $0.stem + $0.branch },
             elements: Element.allCases.map { report.distribution[$0] ?? 0 },
@@ -42,19 +51,33 @@ enum AIService {
         var cache = UserDefaults.standard.dictionary(forKey: cacheKey) as? [String: String] ?? [:]
         if let cached = cache[id] { return cached }
 
-        var request = URLRequest(url: endpoint, timeoutInterval: 90)
+        var request = URLRequest(url: endpoint, timeoutInterval: 60)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = body
 
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (bytes, response) = try await URLSession.shared.bytes(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         switch status {
         case 200: break
         case 429: throw AIError.rateLimited
         default: throw AIError.server(status)
         }
-        let text = try JSONDecoder().decode(Reply.self, from: data).text
+        var text = ""
+        var finished = false
+        for try await line in bytes.lines where line.hasPrefix("data: ") {
+            let payload = line.dropFirst(6)
+            if payload == "[DONE]" {
+                finished = true
+                break
+            }
+            guard let chunk = try? JSONDecoder().decode(Chunk.self, from: Data(payload.utf8)),
+                  let piece = chunk.choices?.first?.delta?.content ?? chunk.response, !piece.isEmpty else { continue }
+            text += piece
+            await onText(text)
+        }
+        // 중간에 끊긴 글은 저장하지 않는다.
+        guard finished, !text.isEmpty else { throw URLError(.networkConnectionLost) }
         if cache.count >= 20 { cache.removeAll() }
         cache[id] = text
         UserDefaults.standard.set(cache, forKey: cacheKey)

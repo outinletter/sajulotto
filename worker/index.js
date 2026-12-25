@@ -18,7 +18,7 @@ function prompt({ pillars: p, elements: e, luckyDay, luckyDate, tenGod, relation
 - 행운일: ${luckyDay} (${luckyDate}), 십성: ${tenGod}, 지지관계: ${relationType} (${relationLabel})
 
 규칙:
-- 존댓말의 따뜻한 상담가 어조, 800~1000자.
+- 존댓말의 따뜻한 상담가 어조. 전체 500~600자를 절대 넘기지 말고, 소제목마다 두세 문장만 씁니다.
 - 한자는 '한글(한자)' 형식.
 - 마크다운 기호(#, *, -)를 쓰지 말고, 소제목은 줄 하나로 씁니다.
 - 순서: 마음의 위로, 다시 일어설 힘, 재물운과 여유, 오늘의 작은 실천(색상·방향·행동).`;
@@ -37,14 +37,15 @@ export default {
     try { body = JSON.parse(raw); } catch { return json({ error: "bad_request" }, 400); }
     if (!valid(body)) return json({ error: "bad_request" }, 400);
     try {
-      const result = await env.AI.run(MODEL, {
+      // 첫 글자부터 바로 보이도록 SSE 그대로 흘려보낸다.
+      const stream = await env.AI.run(MODEL, {
+        stream: true,
         messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt(body) }],
         chat_template_kwargs: { enable_thinking: false },
         temperature: 0.7,
-        max_tokens: 2000,
+        max_tokens: 900,
       });
-      const content = (result?.choices?.[0]?.message?.content ?? result?.response)?.trim();
-      return content ? json({ text: content }) : json({ error: "upstream" }, 502);
+      return new Response(stream, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store" } });
     } catch (error) {
       console.log("ai", error.message);
       return json({ error: "upstream" }, 502);
