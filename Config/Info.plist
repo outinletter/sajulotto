@@ -40,7 +40,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>WorkerURL</key>
-	<string>$(WORKER_URL)</string>
 </dict>
 </plist>

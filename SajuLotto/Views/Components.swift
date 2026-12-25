@@ -13,9 +13,9 @@ struct Card<Content: View>: View {
                 .accessibilityAddTraits(.isHeader)
             content
         }
-        .padding(16)
+        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+        .glassPanel()
     }
 }
 
@@ -23,29 +23,28 @@ struct LottoBall: View {
     let number: Int?
 
     private var color: Color {
-        guard let number else { return .gray }
+        guard let number else { return Color(white: 0.45) }
         return switch number {
-        case ...10: .yellow
-        case ...20: .blue
-        case ...30: .red
-        case ...40: .gray
-        default: .green
+        case ...10: Color(red: 0.96, green: 0.68, blue: 0.10)
+        case ...20: Color(red: 0.16, green: 0.48, blue: 0.95)
+        case ...30: Color(red: 0.93, green: 0.24, blue: 0.40)
+        case ...40: Color(red: 0.47, green: 0.42, blue: 0.68)
+        default: Color(red: 0.13, green: 0.68, blue: 0.48)
         }
     }
 
     var body: some View {
-        Circle()
-            .fill(color.gradient)
+        Sphere(color: color)
             .overlay {
                 Text(number.map { String(format: "%02d", $0) } ?? "?")
-                    .font(.system(.callout, design: .rounded, weight: .bold))
+                    .font(.system(.callout, design: .rounded, weight: .heavy))
                     .minimumScaleFactor(0.6)
+                    .lineLimit(1)
                     .foregroundStyle(.white)
-                    .shadow(radius: 1)
+                    .shadow(color: .black.opacity(0.45), radius: 1.5, y: 1)
                     .contentTransition(.numericText())
             }
-            .aspectRatio(1, contentMode: .fit)
-            .frame(maxWidth: 46)
+            .frame(maxWidth: 48)
     }
 }
 
@@ -85,44 +84,5 @@ struct RadarChart: View {
         .accessibilityElement()
         .accessibilityLabel("오행 분포 그래프")
         .accessibilityValue(Element.allCases.map { "\($0.korean) \(distribution[$0] ?? 0)" }.joined(separator: ", "))
-    }
-}
-
-/// AI 응답의 제목·목록·강조만 처리하는 간단한 마크다운 표시
-struct MarkdownText: View {
-    let text: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(text.components(separatedBy: .newlines).enumerated()), id: \.offset) { _, raw in
-                line(raw.trimmingCharacters(in: .whitespaces))
-            }
-        }
-        .textSelection(.enabled)
-    }
-
-    @ViewBuilder
-    private func line(_ line: String) -> some View {
-        if line.isEmpty || line.allSatisfy({ $0 == "-" || $0 == "*" }) {
-            EmptyView()
-        } else if line.hasPrefix("#") {
-            Text(inline(String(line.drop(while: { $0 == "#" || $0 == " " }))))
-                .font(.headline)
-                .foregroundStyle(.tint)
-                .padding(.top, 6)
-        } else if line.hasPrefix("- ") || line.hasPrefix("* ") {
-            HStack(alignment: .firstTextBaseline) {
-                Text("•")
-                Text(inline(String(line.dropFirst(2))))
-            }
-        } else {
-            Text(inline(line))
-        }
-    }
-
-    private func inline(_ string: String) -> AttributedString {
-        (try? AttributedString(markdown: string,
-                               options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
-            ?? AttributedString(string)
     }
 }

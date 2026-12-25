@@ -28,7 +28,6 @@ struct InputView: View {
     @AppStorage("calendarKind") private var calendarKind = CalendarKind.solar
     @AppStorage("longitude") private var longitude = 127.02
     @AppStorage("hourSlot") private var hourSlot = -1
-    @AppStorage("aiConsent") private var aiConsent = false
 
     @State private var report: SajuReport?
     @State private var errorMessage: String?
@@ -38,77 +37,37 @@ struct InputView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    VStack(spacing: 10) {
-                        Image("Logo")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 96, height: 96)
-                            .clipShape(.rect(cornerRadius: 22))
-                            .accessibilityHidden(true)
-                        Text("사주와 로또의 만남")
-                            .font(.system(.title, design: .serif, weight: .black))
-                        Text("이번 주 일요일부터 토요일까지의 기류를 분석해 사주와 가장 잘 맞는 요일을 찾고 번호를 만듭니다.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
-                }
-
-                Section("태어난 정보") {
-                    TextField("이름 (선택)", text: $name)
-                        .focused($focused)
-                        .textContentType(.name)
-                    Picker("달력", selection: $calendarKind) {
-                        ForEach(CalendarKind.allCases) { Text($0.rawValue).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    TextField("생년월일 8자리 (예: 19950512)", text: $birth)
-                        .keyboardType(.numberPad)
-                        .focused($focused)
-                        .onChange(of: birth) { _, value in
-                            let digits = String(value.filter(\.isNumber).prefix(8))
-                            if digits != value { birth = digits }
-                        }
-                    Picker("태어난 시", selection: $hourSlot) {
-                        Text("모름").tag(-1)
-                        ForEach(hourNames.indices, id: \.self) { Text(hourNames[$0]).tag($0) }
-                    }
-                    Picker("태어난 지역", selection: $longitude) {
-                        ForEach(City.all) { Text($0.name).tag($0.longitude) }
-                    }
-                }
-
-                Section {
-                    Toggle("AI 심층 분석 사용", isOn: $aiConsent)
-                    Button("개인정보 처리방침") { showsPrivacy = true }
-                } footer: {
-                    Text("켜면 이름(선택)과 계산된 사주 정보가 Cloudflare를 거쳐 DeepSeek로 전송되는 데 동의합니다. 끄면 기기 밖으로 아무것도 보내지 않습니다.")
-                }
-
-                Section {
+            ScrollView {
+                VStack(spacing: 22) {
+                    header
+                    fields
                     Button(action: submit) {
-                        Text("분석 및 번호 생성")
+                        Label("번호 뽑기", systemImage: "sparkles")
                             .font(.headline)
-                            .frame(maxWidth: .infinity, minHeight: 32)
+                            .frame(maxWidth: .infinity, minHeight: 36)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
+                    .buttonStyle(.glassProminent)
+                    .controlSize(.extraLarge)
+                    .foregroundStyle(birth.count == 8 ? Color.black : Color.secondary)
                     .disabled(birth.count != 8)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                } footer: {
-                    Text("재미로 보는 콘텐츠이며 당첨이나 재정적 결과를 보장하지 않습니다.")
-                        .frame(maxWidth: .infinity)
+                    VStack(spacing: 0) {
+                        Text("재미로 보는 콘텐츠 · 당첨을 보장하지 않습니다")
+                        Button("개인정보 처리방침") { showsPrivacy = true }
+                            .frame(minHeight: 44)
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                 }
+                .padding(20)
+                .frame(maxWidth: 480)
+                .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
+            .background { CosmicBackground() }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("천기누설")
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(item: $report) { ResultView(report: $0, usesAI: aiConsent) }
+            .navigationTitle("처음")
+            .toolbarVisibility(.hidden, for: .navigationBar)
+            .navigationDestination(item: $report) { ResultView(report: $0) }
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -126,6 +85,80 @@ struct InputView: View {
             }
             .sensoryFeedback(.impact, trigger: submitCount)
         }
+    }
+
+    private var header: some View {
+        VStack(spacing: 14) {
+            Sphere(color: Color(red: 0.62, green: 0.42, blue: 0.98))
+                .frame(width: 104, height: 104)
+                .overlay {
+                    Text("運")
+                        .font(.system(size: 48, weight: .black, design: .serif))
+                        .foregroundStyle(.white)
+                        .shadow(color: .black.opacity(0.35), radius: 3, y: 2)
+                }
+                .accessibilityHidden(true)
+            Text("천기누설")
+                .font(.system(.largeTitle, design: .serif, weight: .black))
+            Text("사주로 고르는 이번 주 번호")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.top, 12)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var fields: some View {
+        VStack(spacing: 14) {
+            TextField("생년월일 8자리", text: $birth)
+                .keyboardType(.numberPad)
+                .focused($focused)
+                .font(.system(.title, design: .rounded, weight: .bold))
+                .multilineTextAlignment(.center)
+                .frame(minHeight: 52)
+                .accessibilityLabel("생년월일 8자리, 예 19950512")
+                .onChange(of: birth) { _, value in
+                    let digits = String(value.filter(\.isNumber).prefix(8))
+                    if digits != value { birth = digits }
+                }
+            Picker("달력", selection: $calendarKind) {
+                ForEach(CalendarKind.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            Divider()
+            row("태어난 시", "clock") {
+                Picker("태어난 시", selection: $hourSlot) {
+                    Text("모름").tag(-1)
+                    ForEach(hourNames.indices, id: \.self) { Text(hourNames[$0]).tag($0) }
+                }
+            }
+            row("지역", "mappin.and.ellipse") {
+                Picker("지역", selection: $longitude) {
+                    ForEach(City.all) { Text($0.name).tag($0.longitude) }
+                }
+            }
+            row("이름", "person") {
+                TextField("선택 입력", text: $name)
+                    .focused($focused)
+                    .textContentType(.name)
+                    .multilineTextAlignment(.trailing)
+                    .padding(.trailing, 12)
+            }
+        }
+        .padding(18)
+        .glassPanel()
+    }
+
+    private func row(_ title: String, _ systemImage: String, @ViewBuilder content: () -> some View) -> some View {
+        HStack {
+            Label(title, systemImage: systemImage)
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            Spacer(minLength: 12)
+            content()
+                .labelsHidden()
+        }
+        .frame(minHeight: 44)
     }
 
     private func submit() {

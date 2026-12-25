@@ -11,8 +11,8 @@
 		059D6FAE9679E54BB6516493 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9102F734D62A16FB29AA691B /* Localizable.xcstrings */; };
 		16C3A361C7A1BE5B0A990D79 /* insights.json in Resources */ = {isa = PBXBuildFile; fileRef = 430694E6D8BE40C82EBEECD9 /* insights.json */; };
 		16DBD18E27C1251DA76B6298 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5E54BCAA32C7AD71394D3 /* ResultView.swift */; };
+		19ACDF2E0564D61F3E649F28 /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662601DE17BA09D8F07D13F8 /* Glass.swift */; };
 		4A81644293E4660AD4FD1430 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4629144C5CA9FF431BF415B5 /* Assets.xcassets */; };
-		51FCD86E49AF896BE88ACE72 /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49D4C8A19EA66061B6B8DF1D /* AIService.swift */; };
 		7D664CEC75C15583D58E55BA /* Calendars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B600707577BE3BAA3EC383 /* Calendars.swift */; };
 		8B0A498794EB9E015EE3786A /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0A55A58A2349A52491F54 /* PrivacyView.swift */; };
 		A22D7D67BF2C18CFFD9B64EE /* SajuLottoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */; };
@@ -24,8 +24,7 @@
 /* Begin PBXFileReference section */
 		430694E6D8BE40C82EBEECD9 /* insights.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = insights.json; sourceTree = "<group>"; };
 		4629144C5CA9FF431BF415B5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		49D4C8A19EA66061B6B8DF1D /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
-		4FDD0E7BE082A05A0476E420 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		662601DE17BA09D8F07D13F8 /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
 		765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SajuLottoApp.swift; sourceTree = "<group>"; };
 		79547FFC562CE86023BFA8C5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7C9F9A12DA3F81F43FBCEFA9 /* SajuLotto.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SajuLotto.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -53,7 +52,6 @@
 		5F5F56C450E5CEF3BDCCCA92 /* SajuLotto */ = {
 			isa = PBXGroup;
 			children = (
-				49D4C8A19EA66061B6B8DF1D /* AIService.swift */,
 				765A8F4FF7196B2FC7E9C7E9 /* SajuLottoApp.swift */,
 				90D72797B52B2285B9A4636F /* Core */,
 				3458CA5006ACC74A94A5A59C /* Resources */,
@@ -66,6 +64,7 @@
 			isa = PBXGroup;
 			children = (
 				F3FCBFBD5F2D096A213BF17D /* Components.swift */,
+				662601DE17BA09D8F07D13F8 /* Glass.swift */,
 				FA128A8D97FAE66B713F699D /* InputView.swift */,
 				A9B0A55A58A2349A52491F54 /* PrivacyView.swift */,
 				80F5E54BCAA32C7AD71394D3 /* ResultView.swift */,
@@ -90,18 +89,9 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		E5E575E8EBE05F355BFDAB0F /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				4FDD0E7BE082A05A0476E420 /* App.xcconfig */,
-			);
-			path = Config;
-			sourceTree = "<group>";
-		};
 		FD3ADE4B27798ACA92E2B794 = {
 			isa = PBXGroup;
 			children = (
-				E5E575E8EBE05F355BFDAB0F /* Config */,
 				5F5F56C450E5CEF3BDCCCA92 /* SajuLotto */,
 				997C762ECE1EBBC49602F79E /* Products */,
 			);
@@ -180,9 +170,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				51FCD86E49AF896BE88ACE72 /* AIService.swift in Sources */,
 				7D664CEC75C15583D58E55BA /* Calendars.swift in Sources */,
 				02A8E6399585DF71E5CDDA21 /* Components.swift in Sources */,
+				19ACDF2E0564D61F3E649F28 /* Glass.swift in Sources */,
 				DECE53F8078CA914766BF63B /* InputView.swift in Sources */,
 				8B0A498794EB9E015EE3786A /* PrivacyView.swift in Sources */,
 				16DBD18E27C1251DA76B6298 /* ResultView.swift in Sources */,
@@ -198,6 +188,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Config/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
@@ -213,7 +204,6 @@
 		};
 		9DFF130922047CFC47591CF7 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4FDD0E7BE082A05A0476E420 /* App.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -275,6 +265,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Config/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
@@ -290,7 +281,6 @@
 		};
 		D99D9AF94FBF1FE7BF7C3570 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4FDD0E7BE082A05A0476E420 /* App.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
