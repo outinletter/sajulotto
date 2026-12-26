@@ -6,7 +6,7 @@ enum Paper {
     static let soft = Color(red: 0x3A / 255, green: 0x30 / 255, blue: 0x2E / 255)
     static let accent = Color(red: 0xD4 / 255, green: 0xA3 / 255, blue: 0x73 / 255)
     static let accentDeep = Color(red: 0xC3 / 255, green: 0x91 / 255, blue: 0x5F / 255)
-    static let accentText = Color(red: 0xA2 / 255, green: 0x72 / 255, blue: 0x44 / 255)
+    static let accentText = Color(red: 0x86 / 255, green: 0x56 / 255, blue: 0x26 / 255)
 }
 
 struct PaperBackground: View {
@@ -17,14 +17,6 @@ struct PaperBackground: View {
                            center: .top, startRadius: 0, endRadius: 520)
         }
         .ignoresSafeArea()
-    }
-}
-
-struct PressButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
     }
 }
 

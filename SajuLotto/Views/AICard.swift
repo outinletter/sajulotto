@@ -65,12 +65,11 @@ struct AICard: View {
         } label: {
             Label(title, systemImage: "sparkles")
                 .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(LinearGradient(colors: [Paper.accent, Paper.accentDeep], startPoint: .top, endPoint: .bottom),
-                            in: .rect(cornerRadius: 14))
+                .frame(maxWidth: .infinity, minHeight: 36)
         }
-        .buttonStyle(PressButtonStyle())
+        .buttonStyle(.glassProminent)
+        .controlSize(.large)
+        .tint(Paper.accentText)
     }
 
     private func load() async {

@@ -45,7 +45,7 @@ struct InputView: View {
     @AppStorage("hourSlot") private var hourSlot = -1
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var floating = false
+    @State private var appeared = false
     @State private var report: SajuReport?
     @State private var errorMessage: String?
     @State private var showsPrivacy = false
@@ -76,7 +76,7 @@ struct InputView: View {
             }
             .background { PaperBackground() }
             .foregroundStyle(Paper.soft)
-            .tint(Paper.accent)
+            .tint(Paper.accentText)
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("처음")
             .toolbarVisibility(.hidden, for: .navigationBar)
@@ -115,7 +115,7 @@ struct InputView: View {
             Text("✧ 천 기 누 설 ✧")
                 .font(.system(.caption, design: .serif, weight: .bold))
                 .tracking(2)
-                .foregroundStyle(Paper.accent)
+                .foregroundStyle(Paper.accentText)
                 .accessibilityLabel("천기누설")
             Text("사주와 행운수의 만남")
                 .font(.system(.largeTitle, design: .serif, weight: .black))
@@ -127,37 +127,29 @@ struct InputView: View {
                 .foregroundStyle(Paper.soft.opacity(0.8))
         }
         .multilineTextAlignment(.center)
-        .offset(y: floating ? -8 : 0)
+        .opacity(appeared ? 1 : 0)
+        .offset(y: appeared || reduceMotion ? 0 : 12)
         .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 3).repeatForever(autoreverses: true)) { floating = true }
+            withAnimation(.smooth(duration: 0.5)) { appeared = true }
         }
     }
 
     private var card: some View {
-        VStack(spacing: 20) {
-            VStack(spacing: 4) {
-                Text("운명의 정보 입력")
-                    .font(.system(.title3, design: .serif, weight: .bold))
-                    .foregroundStyle(Paper.accent)
-                    .accessibilityAddTraits(.isHeader)
-                Text("태어난 시각이 정확할수록 좋습니다.")
-                    .font(.caption)
-                    .foregroundStyle(Paper.soft.opacity(0.65))
-            }
+        VStack(spacing: 14) {
+            Text("운명의 정보 입력")
+                .font(.system(.title3, design: .serif, weight: .bold))
+                .foregroundStyle(Paper.accentText)
+                .accessibilityAddTraits(.isHeader)
             fields
             Button(action: submit) {
-                Text("분석 및 번호 생성 ☯")
+                Label("분석 및 번호 생성", systemImage: "sparkles")
                     .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(LinearGradient(colors: [Paper.accent, Paper.accentDeep], startPoint: .topLeading, endPoint: .bottomTrailing),
-                                in: .rect(cornerRadius: 14))
-                    .shadow(color: Paper.accent.opacity(0.25), radius: 8, y: 4)
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(PressButtonStyle())
+            .buttonStyle(.glassProminent)
+            .controlSize(.large)
+            .tint(Paper.accentText)
             .disabled(birth.count != 8)
-            .opacity(birth.count == 8 ? 1 : 0.55)
         }
         .padding(22)
         .background(.white.opacity(0.85), in: .rect(cornerRadius: 18))
@@ -199,7 +191,7 @@ struct InputView: View {
                 }
                 Divider()
                 row("이름", "person") {
-                    TextField("선택 입력", text: $name)
+                    TextField("이름", text: $name, prompt: Text("선택 입력").foregroundStyle(Paper.soft.opacity(0.65)))
                         .focused($focused)
                         .textContentType(.name)
                         .multilineTextAlignment(.trailing)
