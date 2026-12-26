@@ -65,12 +65,12 @@ struct AICard: View {
         } label: {
             Label(title, systemImage: "sparkles")
                 .font(.headline)
-                .foregroundStyle(Paper.gold)
+                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, minHeight: 26)
         }
         .buttonStyle(.glassProminent)
         .controlSize(.large)
-        .tint(Paper.navy)
+        .tint(Paper.buttonFill)
     }
 
     private func load() async {
