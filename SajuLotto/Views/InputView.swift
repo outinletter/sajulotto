@@ -22,6 +22,21 @@ private let hourNames = ["자시 (23~01시)", "축시 (01~03시)", "인시 (03~0
                          "진시 (07~09시)", "사시 (09~11시)", "오시 (11~13시)", "미시 (13~15시)",
                          "신시 (15~17시)", "유시 (17~19시)", "술시 (19~21시)", "해시 (21~23시)"]
 
+/// 화면 끝에서 내용이 끌려 내려오지 않게 한다. 내용이 화면보다 길면 스크롤은 된다.
+private struct NoBounce: UIViewRepresentable {
+    final class Probe: UIView {
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            var view = superview
+            while let current = view, !(current is UIScrollView) { view = current.superview }
+            (view as? UIScrollView)?.bounces = false
+        }
+    }
+
+    func makeUIView(context: Context) -> Probe { Probe() }
+    func updateUIView(_ uiView: Probe, context: Context) { uiView.setNeedsLayout() }
+}
+
 struct InputView: View {
     @AppStorage("name") private var name = ""
     @AppStorage("birth") private var birth = ""
@@ -57,6 +72,7 @@ struct InputView: View {
                 .padding(.vertical, 24)
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
+                .background { NoBounce() }
             }
             .background { PaperBackground() }
             .foregroundStyle(Paper.soft)
@@ -162,6 +178,7 @@ struct InputView: View {
                 .onChange(of: birth) { _, value in
                     let digits = String(value.filter(\.isNumber).prefix(8))
                     if digits != value { birth = digits }
+                    if digits.count == 8 { focused = false }
                 }
             Picker("달력", selection: $calendarKind) {
                 ForEach(CalendarKind.allCases) { Text($0.rawValue).tag($0) }
