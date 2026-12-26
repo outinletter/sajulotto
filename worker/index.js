@@ -11,17 +11,52 @@ function valid(b) {
     && text(b.luckyDay, 10) && text(b.luckyDate, 20) && text(b.tenGod, 10) && text(b.relationType, 20) && text(b.relationLabel, 60);
 }
 
+// 오행 순서는 앱과 같다: 목, 화, 토, 금, 수.
+const ELEMENTS = [
+  { name: "목(木)", color: "초록색", direction: "동쪽", action: "식물 돌보기, 숲길 산책, 새로 배울 것 하나 시작하기" },
+  { name: "화(火)", color: "붉은색", direction: "남쪽", action: "햇볕 쬐기, 땀 나는 운동, 마음을 말로 표현하기" },
+  { name: "토(土)", color: "노란색·황토색", direction: "머무는 자리의 중심", action: "책상 정리, 규칙적인 식사, 미뤄 둔 약속 지키기" },
+  { name: "금(金)", color: "흰색·은색", direction: "서쪽", action: "안 쓰는 물건 비우기, 지출 내역 점검, 거절할 일 정하기" },
+  { name: "수(水)", color: "남색·검은색", direction: "북쪽", action: "물 자주 마시기, 일기 쓰기, 일찍 잠들기" },
+];
+
+const DAY_STEMS = {
+  甲: "갑목: 곧게 뻗는 큰 나무. 앞장서지만 굽히기를 어려워함",
+  乙: "을목: 유연한 풀과 덩굴. 적응이 빠르지만 눈치를 많이 봄",
+  丙: "병화: 한낮의 태양. 밝고 솔직하지만 금방 지치기도 함",
+  丁: "정화: 촛불. 섬세하게 살피지만 속으로 오래 태움",
+  戊: "무토: 큰 산. 듬직하지만 변화에 느림",
+  己: "기토: 논밭의 흙. 잘 품고 챙기지만 걱정이 많음",
+  庚: "경금: 원석과 무쇠. 결단이 빠르지만 말이 직설적임",
+  辛: "신금: 다듬은 보석. 감각이 예리하지만 상처를 잘 받음",
+  壬: "임수: 큰 강과 바다. 생각이 크고 자유롭지만 마무리가 약함",
+  癸: "계수: 비와 샘물. 직관이 깊지만 감정 기복이 있음",
+};
+
 function prompt({ pillars: p, elements: e, luckyDay, luckyDate, tenGod, relationType, relationLabel }) {
-  return `아래 사주로 이번 주 행운일에 대한 해석을 써 주세요.
+  const pick = (count) => ELEMENTS.filter((_, i) => e[i] === count);
+  const weak = pick(Math.min(...e));
+  const strong = pick(Math.max(...e));
+  // 부족한 오행이 여럿이면 사주에 따라 다른 것을 고른다.
+  const seed = [...p.join("")].reduce((sum, c) => sum + c.codePointAt(0), 0);
+  const need = weak[seed % weak.length];
+  const names = (list) => list.map((x) => x.name).join(", ");
+  return `아래 사주만의 특징을 살려 이번 주 행운일 해석을 써 주세요.
 - 사주팔자: 년 ${p[0]}, 월 ${p[1]}, 일 ${p[2]}, 시 ${p[3]}
+- 일간의 성향: ${DAY_STEMS[p[2][0]] ?? p[2][0]}
 - 오행 분포: 목 ${e[0]}, 화 ${e[1]}, 토 ${e[2]}, 금 ${e[3]}, 수 ${e[4]}
+- 가장 강한 오행: ${names(strong)} / 가장 약한 오행: ${names(weak)}
 - 행운일: ${luckyDay} (${luckyDate}), 십성: ${tenGod}, 지지관계: ${relationType} (${relationLabel})
+- 보완할 오행: ${need.name}, 색상: ${need.color}, 방향: ${need.direction}, 어울리는 행동: ${need.action}
 
 규칙:
 - 존댓말의 따뜻한 상담가 어조. 전체 500~600자를 절대 넘기지 말고, 소제목마다 두세 문장만 씁니다.
 - 한자는 '한글(한자)' 형식.
 - 마크다운 기호(#, *, -)를 쓰지 말고, 소제목은 줄 하나로 씁니다.
-- 순서: 마음의 위로, 다시 일어설 힘, 재물운과 여유, 오늘의 작은 실천(색상·방향·행동).`;
+- 소제목은 네 개이며 '마음의 위로' 같은 일반적인 제목 대신 이 일간과 오행에 맞춰 직접 짓습니다.
+- 순서: 타고난 성향과 이번 주에 지치기 쉬운 지점, ${tenGod}과 ${relationType}이 행운일에 뜻하는 것, 이 성향에 맞는 재물 습관, 작은 실천.
+- 모든 문단은 위의 값 하나 이상을 근거로 씁니다. "혼자 많은 짐을 짊어지고", "큰 횡재보다" 같이 누구에게나 맞는 문장은 쓰지 않습니다.
+- 색상과 방향은 위에 적힌 것만 쓰고, 실천은 어울리는 행동에서 하나를 골라 구체적으로 씁니다.`;
 }
 
 export default {
