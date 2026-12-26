@@ -144,12 +144,12 @@ struct InputView: View {
             Button(action: submit) {
                 Label("분석 및 번호 생성", systemImage: "sparkles")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Paper.gold)
                     .frame(maxWidth: .infinity, minHeight: 26)
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)
-            .tint(Paper.accentText)
+            .tint(Paper.navy)
             .disabled(birth.count != 8)
         }
         .padding(22)
