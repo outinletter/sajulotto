@@ -5,13 +5,15 @@
 - `project.yml`(XcodeGen) → `SajuLotto.xcodeproj`. 로직 `SajuLotto/Core`, 테스트 `swift test`
 
 ## 현재 상태
-- 2026-12-25 전 화면 크림·골드 스타일, 번호는 금테 오방색(3안). iPhone 설치, 화면 확인 필요.
-- AI 해석: Cloudflare Worker(`worker/index.js`) + Workers AI. 서버 응답 확인함, 앱 화면은 확인 필요.
-- origin/main에 푸시함(이력 보존 병합, 강제 푸시 없음).
+- 표시 이름 '사주 행운수', iPhone 전용. 심사 점검 5건 조치(2026-12-26), 빌드·테스트 확인. 기기 미설치.
+- AI 해석: Cloudflare Worker(`worker/index.js`) + Workers AI, 스트리밍.
+- 처리방침 게시: https://outinletter.github.io/privacy-policy/sajulotto.html
 
 ## 다음 할 일
-- [ ] iPhone에서 화면·AI 해석 확인
-- [ ] 심사 전: 웹 개인정보 처리방침(AI 전송 고지) 게시
+- [ ] iPhone 설치 후 화면 확인(새 아이콘, 주간 규칙 카드, AI 풀이)
+- [ ] 화면 녹화 후 심사 메모에 파일명 기입 (`app-store/review-notes.md`)
+- [ ] App Store Connect: 이름·스크린샷·처리방침 URL·앱 프라이버시·연령 등급
+- [ ] 4.3(운세·WeekPick 유사) 거절 위험은 남아 있음
 
 ## 주의사항 / 결정된 사항
 - main에 푸시하면 Cloudflare가 자동으로 `npx wrangler deploy` 함. `wrangler.toml`·`worker/` 삭제 금지.
@@ -20,6 +22,7 @@
 - 번호는 웹 원본과 같은 규칙: 이름·주간 길일·태어난 시로 정해지고 생년월일은 시드에 직접 들어가지 않음.
 
 ## 최근 세션 로그
+- 2026-12-26 — 심사 점검 조치: 처리방침 게시·링크, 당첨 문구 수정, IP 고지, 이름·아이콘에서 '로또' 제거, iPhone 전용, 주간 규칙 설명 / 설치·화면 확인 필요
 - 2026-12-25 — AI 풀이 스트리밍·분량 축소(9~23초→2~6초), 풀이 후 번호 생성, 설치 / 화면 확인 필요
 - 2026-12-25 — AI 해석 연결(Workers AI, 전송 동의, 처리방침 갱신), Worker 배포·iPhone 설치 / 화면 확인 필요
 - 2026-12-25 — origin/main을 SajuLotto 내용으로 병합해 푸시(WeekPick 이력 보존, privacy.html 유지)
