@@ -26,4 +26,15 @@ struct SajuEngineTests {
         #expect(pillars(3) == ["癸卯", "乙丑", "丁酉"])
         #expect(pillars(10) == ["甲辰", "丙寅", "甲辰"])
     }
+
+    @Test func weekClosesBeforeSaturdayDraw() {
+        func korea(_ day: Int, _ hour: Int, _ minute: Int) -> Date {
+            SolarTerms.koreaDate(2026, 12, day, hour, minute)
+        }
+        let monday = korea(21, 12, 0)
+        #expect(SajuEngine.isOpen(luckyDate: monday, now: korea(20, 0, 0)))    // 일요일 0시
+        #expect(SajuEngine.isOpen(luckyDate: monday, now: korea(26, 19, 34)))
+        #expect(!SajuEngine.isOpen(luckyDate: monday, now: korea(26, 19, 35)))
+        #expect(!SajuEngine.isOpen(luckyDate: monday, now: korea(27, 0, 0)))   // 다음 주
+    }
 }

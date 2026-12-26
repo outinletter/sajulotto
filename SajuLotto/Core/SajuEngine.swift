@@ -64,6 +64,20 @@ public enum SajuEngine {
     static let branchesKorean = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"]
     public static let weekdayNames = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"]
 
+    /// 주간 기준은 한국 시간
+    public static let koreaTimeZone = TimeZone(identifier: "Asia/Seoul")!
+
+    /// 번호는 일요일 0시부터 토요일 19시 35분(추첨 방송 20시 35분의 1시간 전)까지 볼 수 있다.
+    /// `luckyDate` 가 `now` 와 다른 주이면 지난 번호다.
+    public static func isOpen(luckyDate: Date, now: Date = .now) -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = koreaTimeZone
+        calendar.firstWeekday = 1
+        guard calendar.isDate(luckyDate, equalTo: now, toGranularity: .weekOfYear) else { return false }
+        let c = calendar.dateComponents([.weekday, .hour, .minute], from: now)
+        return c.weekday != 7 || c.hour! * 60 + c.minute! < 19 * 60 + 35
+    }
+
     static func element(ofStem index: Int) -> Element {
         Element(rawValue: index / 2) ?? .earth
     }
@@ -147,7 +161,7 @@ public enum SajuEngine {
         return [yearPillar, monthPillar, day, hourPillar]
     }
 
-    public static func report(for input: SajuInput, today: Date = .now, timeZone: TimeZone = .current) -> SajuReport {
+    public static func report(for input: SajuInput, today: Date = .now, timeZone: TimeZone = SajuEngine.koreaTimeZone) -> SajuReport {
         let pillars = pillars(for: input)
         var distribution = Dictionary(uniqueKeysWithValues: Element.allCases.map { ($0, 0) })
         for pillar in pillars {
