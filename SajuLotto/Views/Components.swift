@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Card<Content: View>: View {
     let title: String
+    var info: (() -> Void)? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -11,6 +12,15 @@ struct Card<Content: View>: View {
                 .foregroundStyle(Paper.accentText)
                 .frame(maxWidth: .infinity)
                 .accessibilityAddTraits(.isHeader)
+                .overlay(alignment: .trailing) {
+                    if let info {
+                        Button("\(title) 안내", systemImage: "info.circle", action: info)
+                            .labelStyle(.iconOnly)
+                            .foregroundStyle(Paper.accentText)
+                            .frame(width: 44, height: 44)
+                            .contentShape(.rect)
+                    }
+                }
             content
         }
         .padding(16)
@@ -84,7 +94,7 @@ struct RadarChart: View {
             context.fill(shape, with: .color(Paper.accent.opacity(0.25)))
             context.stroke(shape, with: .color(Paper.accent), lineWidth: 2)
             for element in Element.allCases {
-                context.draw(Text("\(element.korean)(\(element.hanja))").font(.footnote.bold()),
+                context.draw(Text("\(element.korean)(\(element.hanja)) \(distribution[element] ?? 0)").font(.footnote.bold()),
                              at: point(element.rawValue, 1 + 20 / radius))
             }
         }

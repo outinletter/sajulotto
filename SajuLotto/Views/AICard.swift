@@ -2,8 +2,8 @@ import SwiftUI
 
 struct AICard: View {
     let report: SajuReport
-    /// 풀이가 끝났거나(성공·실패) 사용자가 건너뛰면 호출한다.
-    let onFinish: () -> Void
+    /// 풀이가 끝났거나(성공·실패) 사용자가 건너뛰면 호출한다. 풀이를 받았으면 true.
+    let onFinish: (Bool) -> Void
 
     private enum Phase: Equatable {
         case idle, loading, writing(String), loaded(String), failed(String)
@@ -48,7 +48,7 @@ struct AICard: View {
                 consented = true
                 attempt += 1
             }
-            Button("풀이 없이 번호 보기", role: .cancel) { onFinish() }
+            Button("풀이 없이 번호 보기", role: .cancel) { onFinish(false) }
         } message: {
             Text("사주 명식(생년월일과 태어난 시를 바탕으로 계산), 오행 분포, 행운일 정보를 Cloudflare 서버에 보내 Cloudflare의 AI(Workers AI)로 해석합니다. 이름과 생년월일 숫자는 보내지 않습니다.")
         }
@@ -79,7 +79,7 @@ struct AICard: View {
         do {
             let text = try await AIService.analysis(for: report) { phase = .writing($0) }
             withAnimation(reduceMotion ? nil : .smooth) { phase = .loaded(text) }
-            onFinish()
+            onFinish(true)
         } catch is CancellationError {
             phase = .idle
         } catch let error as URLError {
@@ -88,10 +88,10 @@ struct AICard: View {
                 return
             }
             phase = .failed("네트워크에 연결할 수 없습니다. 연결 상태를 확인해 주세요.")
-            onFinish()
+            onFinish(false)
         } catch {
             phase = .failed((error as? AIError)?.errorDescription ?? "AI 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.")
-            onFinish()
+            onFinish(false)
         }
     }
 }

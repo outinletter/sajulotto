@@ -20,6 +20,8 @@ struct ResultView: View {
     @State private var readingDone = false
     @State private var numbersVisible = false
     @State private var isOpen = true
+    @State private var hasReading = false
+    @State private var showsRule = false
 
     private let setNames = ["A · 기운 보완형", "B · 기운 집중형", "C · 우주 동조형", "D · 천지 순항형", "E · 길성 수호형"]
 
@@ -27,17 +29,19 @@ struct ResultView: View {
         ScrollView {
             VStack(spacing: 16) {
                 header
-                AICard(report: report) {
-                    withAnimation(reduceMotion ? nil : .smooth) { readingDone = true }
+                AICard(report: report) { succeeded in
+                    withAnimation(reduceMotion ? nil : .smooth) {
+                        readingDone = true
+                        hasReading = succeeded
+                    }
                 }
                 numbers
                     .onScrollVisibilityChange(threshold: 0.2) { numbersVisible = $0 }
-                weeklyRule
                 pillars
-                Card(title: "금주 오행 기운 하모니도") {
-                    RadarChart(distribution: report.distribution, progress: chartProgress)
+                // AI 해석이 없을 때만 기본 풀이를 보여 준다.
+                if readingDone && !hasReading {
+                    insights.transition(.opacity)
                 }
-                insights
                 Text("재미로 보는 콘텐츠이며 당첨이나 재정적 결과를 보장하지 않습니다.")
                     .font(.footnote)
                     .foregroundStyle(Paper.soft.opacity(0.65))
@@ -71,6 +75,7 @@ struct ResultView: View {
             if readingDone && numbersVisible { await reveal() }
         }
         .sensoryFeedback(.success, trigger: revealed) { _, new in new == 30 }
+        .sheet(isPresented: $showsRule) { weeklyRule }
     }
 
     private var koreanDate: Date.FormatStyle {
@@ -100,7 +105,7 @@ struct ResultView: View {
     }
 
     private var numbers: some View {
-        Card(title: "\(report.luckyWeekday) 행운의 조합") {
+        Card(title: "\(report.luckyWeekday) 행운의 조합", info: { showsRule = true }) {
             if !isOpen {
                 Label("마감된 번호입니다. 새 번호는 일요일 0시부터 만들 수 있습니다.", systemImage: "lock")
                     .font(.subheadline.bold())
@@ -138,15 +143,22 @@ struct ResultView: View {
     }
 
     private var weeklyRule: some View {
-        Card(title: "번호는 이렇게 정해집니다") {
-            VStack(alignment: .leading, spacing: 10) {
+        NavigationStack {
+            List {
                 Text("번호는 한국 시간으로 일요일 0시부터 토요일 오후 7시 35분(추첨 방송 1시간 전)까지가 이번 주 기간입니다. 마감 뒤에도 번호는 '마감' 표시와 함께 볼 수 있고, 새 번호는 일요일 0시부터 만들 수 있습니다.")
                 Text("이번 주 7일의 일진(그날의 간지)을 내 일간·일지와 견주어 점수를 매깁니다. 십성, 지지관계, 부족한 오행을 채우는지를 더해 가장 높은 날이 행운일이며, 점수가 같으면 앞선 요일입니다. 그래서 행운일이 이미 지난 요일일 수 있습니다.")
                 Text("번호는 생년월일과 태어난 시로 계산한 사주 여덟 글자, 행운일 날짜, 이름으로 만듭니다. 입력이 같으면 그 주에는 몇 번을 눌러도 같은 번호가 나오고, 다음 번호는 \(nextRefresh) 0시부터 만들어집니다.")
             }
-            .font(.subheadline)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .scrollContentBackground(.hidden)
+            .background { PaperBackground() }
+            .foregroundStyle(Paper.soft)
+            .navigationTitle("번호는 이렇게 정해집니다")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                Button("닫기") { showsRule = false }
+            }
         }
+        .presentationDetents([.medium, .large])
     }
 
     /// 행운일이 속한 주의 다음 일요일
@@ -176,17 +188,7 @@ struct ResultView: View {
                 }
             }
             Divider()
-            HStack {
-                ForEach(Element.allCases, id: \.self) { element in
-                    VStack(spacing: 4) {
-                        Text(element.hanja).font(.headline)
-                        Text("\(report.distribution[element] ?? 0)").font(.title3.bold()).foregroundStyle(Paper.accentText)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(element.korean) \(report.distribution[element] ?? 0)")
-                }
-            }
+            RadarChart(distribution: report.distribution, progress: chartProgress)
         }
     }
 
