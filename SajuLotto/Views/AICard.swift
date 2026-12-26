@@ -64,13 +64,8 @@ struct AICard: View {
             if consented { attempt += 1 } else { asking = true }
         } label: {
             Label(title, systemImage: "sparkles")
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 26)
         }
-        .buttonStyle(.glassProminent)
-        .controlSize(.large)
-        .tint(Paper.buttonFill)
+        .buttonStyle(PrimaryButtonStyle())
     }
 
     private func load() async {
