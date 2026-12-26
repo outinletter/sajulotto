@@ -9,7 +9,7 @@ How it differs from a generic fortune-telling app:
 - The weekly lucky day is chosen by scoring all seven daily pillars against the user's chart (ten gods, branch relations, weak elements), and the rule is explained inside the app.
 - Five-element distribution chart and an optional AI reading based on the calculated chart.
 
-3. How to use: enter an 8-digit birth date (e.g. 19900101) and tap the gold button. When asked, agree to or decline the AI reading; numbers appear in both cases. No permissions, login or sample files are needed. Important: number sets are shown from Sunday 00:00 to Saturday 19:35 Korea Standard Time (UTC+9). Outside that window (Saturday 02:35-07:00 Pacific Standard Time) a "closed for this week" message appears instead; this is intended.
+3. How to use: enter an 8-digit birth date (e.g. 19900101) and tap the gold button. When asked, agree to or decline the AI reading; numbers appear in both cases. No permissions, login or sample files are needed. The weekly period runs from Sunday 00:00 to Saturday 19:35 Korea Standard Time (UTC+9). Outside that period (Saturday 02:35-07:00 Pacific Standard Time) the same numbers stay visible with a "closed" label; this is intended.
 
 4. External services: Cloudflare Workers and Cloudflare Workers AI (model: Google Gemma) generate the optional reading, only after in-app consent. The name and date-of-birth digits are not sent. No third-party SDKs, analytics or ads.
 

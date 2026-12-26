@@ -53,7 +53,7 @@ struct ResultView: View {
         .navigationTitle("행운 보고서")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if readingDone && isOpen {
+            if readingDone {
                 ShareLink(item: shareText)
             }
         }
@@ -62,7 +62,7 @@ struct ResultView: View {
         }
         .task {
             while !Task.isCancelled {
-                isOpen = SajuEngine.isOpen(luckyDate: report.luckyDate)
+                withAnimation(reduceMotion ? nil : .smooth) { isOpen = SajuEngine.isOpen(luckyDate: report.luckyDate) }
                 try? await Task.sleep(for: .seconds(15))
             }
         }
@@ -102,11 +102,13 @@ struct ResultView: View {
     private var numbers: some View {
         Card(title: "\(report.luckyWeekday) 행운의 조합") {
             if !isOpen {
-                Label("이번 주 번호는 마감되었습니다. 일요일 0시부터 새 번호를 만들 수 있습니다.", systemImage: "lock")
-                    .font(.subheadline)
-                    .foregroundStyle(Paper.soft.opacity(0.65))
-                    .frame(maxWidth: .infinity, minHeight: 80)
-            } else if !readingDone {
+                Label("마감된 번호입니다. 새 번호는 일요일 0시부터 만들 수 있습니다.", systemImage: "lock")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(Paper.accentText)
+                    .frame(maxWidth: .infinity)
+                    .transition(.opacity)
+            }
+            if !readingDone {
                 Label("AI 사주 풀이가 끝나면 번호를 생성합니다", systemImage: "hourglass")
                     .font(.subheadline)
                     .foregroundStyle(Paper.soft.opacity(0.65))
@@ -138,7 +140,7 @@ struct ResultView: View {
     private var weeklyRule: some View {
         Card(title: "번호는 이렇게 정해집니다") {
             VStack(alignment: .leading, spacing: 10) {
-                Text("번호는 한국 시간으로 일요일 0시부터 토요일 오후 7시 35분(추첨 방송 1시간 전)까지 볼 수 있습니다. 마감 뒤에는 일요일 0시에 다시 열립니다.")
+                Text("번호는 한국 시간으로 일요일 0시부터 토요일 오후 7시 35분(추첨 방송 1시간 전)까지가 이번 주 기간입니다. 마감 뒤에도 번호는 '마감' 표시와 함께 볼 수 있고, 새 번호는 일요일 0시부터 만들 수 있습니다.")
                 Text("이번 주 7일의 일진(그날의 간지)을 내 일간·일지와 견주어 점수를 매깁니다. 십성, 지지관계, 부족한 오행을 채우는지를 더해 가장 높은 날이 행운일이며, 점수가 같으면 앞선 요일입니다. 그래서 행운일이 이미 지난 요일일 수 있습니다.")
                 Text("번호는 생년월일과 태어난 시로 계산한 사주 여덟 글자, 행운일 날짜, 이름으로 만듭니다. 입력이 같으면 그 주에는 몇 번을 눌러도 같은 번호가 나오고, 다음 번호는 \(nextRefresh) 0시부터 만들어집니다.")
             }
