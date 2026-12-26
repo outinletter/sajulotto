@@ -42,7 +42,7 @@ function prompt({ pillars: p, elements: e, luckyDay, luckyDate, tenGod, relation
   const need = weak[seed % weak.length];
   const names = (list) => list.map((x) => x.name).join(", ");
   return `아래 사주만의 특징을 살려 이번 주 행운일 해석을 써 주세요.
-- 사주팔자: 년 ${p[0]}, 월 ${p[1]}, 일 ${p[2]}, 시 ${p[3]}
+- 사주팔자: 년 ${p[0]}, 월 ${p[1]}, 일 ${p[2]}, 시 ${p[3].includes("?") ? "모름(태어난 시와 시주는 언급하지 않습니다)" : p[3]}
 - 일간의 성향: ${DAY_STEMS[p[2][0]] ?? p[2][0]}
 - 오행 분포: 목 ${e[0]}, 화 ${e[1]}, 토 ${e[2]}, 금 ${e[3]}, 수 ${e[4]}
 - 가장 강한 오행: ${names(strong)} / 가장 약한 오행: ${names(weak)}
