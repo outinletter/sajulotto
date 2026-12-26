@@ -144,7 +144,8 @@ struct InputView: View {
             Button(action: submit) {
                 Label("분석 및 번호 생성", systemImage: "sparkles")
                     .font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 26)
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)

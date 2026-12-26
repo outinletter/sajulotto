@@ -65,7 +65,8 @@ struct AICard: View {
         } label: {
             Label(title, systemImage: "sparkles")
                 .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 36)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 26)
         }
         .buttonStyle(.glassProminent)
         .controlSize(.large)
