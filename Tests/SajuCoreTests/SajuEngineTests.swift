@@ -37,4 +37,14 @@ struct SajuEngineTests {
         #expect(!SajuEngine.isOpen(luckyDate: monday, now: korea(26, 19, 35)))
         #expect(!SajuEngine.isOpen(luckyDate: monday, now: korea(27, 0, 0)))   // 다음 주
     }
+
+    @Test func numbersDependOnBirthDate() {
+        let today = SolarTerms.koreaDate(2026, 12, 21, 12, 0)
+        func report(_ year: Int) -> SajuReport {
+            SajuEngine.report(for: SajuInput(name: "익명", year: year, month: 5, day: 12, hourSlot: nil, longitude: 127.02), today: today)
+        }
+        #expect(report(1990).numberSets == report(1990).numberSets)
+        // 60일 주기가 같아 일주가 겹치지 않는 두 해: 연주·월주까지 번호에 반영된다
+        #expect(report(1990).numberSets != report(1991).numberSets)
+    }
 }

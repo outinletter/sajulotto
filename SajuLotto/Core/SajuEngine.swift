@@ -199,7 +199,9 @@ public enum SajuEngine {
         let c = calendar.dateComponents([.year, .month, .day], from: lucky.date)
         let dateString = String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
         let time = input.hourSlot.map(String.init) ?? "unknown"
-        let seed = seed(input.name + dateString + time + dateString)
+        // 생년월일이 다르면 번호도 달라지도록 사주 여덟 글자를 함께 넣는다
+        let chart = pillars.map { $0.stem + $0.branch }.joined()
+        let seed = seed(input.name + dateString + time + chart)
 
         return SajuReport(
             input: input,
