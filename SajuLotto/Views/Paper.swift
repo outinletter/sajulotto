@@ -6,8 +6,8 @@ enum Paper {
     static let soft = Color(red: 0x3A / 255, green: 0x30 / 255, blue: 0x2E / 255)
     static let accent = Color(red: 0xD4 / 255, green: 0xA3 / 255, blue: 0x73 / 255)
     static let accentDeep = Color(red: 0xC3 / 255, green: 0x91 / 255, blue: 0x5F / 255)
-    static let navy = Color(red: 0x1F / 255, green: 0x36 / 255, blue: 0x66 / 255)
-    static let gold = Color(red: 0xF6 / 255, green: 0xD8 / 255, blue: 0x8E / 255)
+    static let navy = Color(red: 0x56 / 255, green: 0x70 / 255, blue: 0x9C / 255)
+    static let gold = Color(red: 0xFF / 255, green: 0xF0 / 255, blue: 0xC8 / 255)
     static let accentText = Color(red: 0x86 / 255, green: 0x56 / 255, blue: 0x26 / 255)
 }
 
