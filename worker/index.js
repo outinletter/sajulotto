@@ -50,11 +50,11 @@ function prompt({ pillars: p, elements: e, luckyDay, luckyDate, tenGod, relation
 - 보완할 오행: ${need.name}, 색상: ${need.color}, 방향: ${need.direction}, 어울리는 행동: ${need.action}
 
 규칙:
-- 존댓말의 따뜻한 상담가 어조. 전체 500~600자를 절대 넘기지 말고, 소제목마다 두세 문장만 씁니다.
+- 존댓말의 따뜻한 상담가 어조. 전체 300자 안팎으로 쓰고 350자를 절대 넘기지 않습니다. 소제목마다 짧은 한 문장만 씁니다.
 - 한자는 '한글(한자)' 형식.
 - 마크다운 기호(#, *, -)를 쓰지 말고, 소제목은 줄 하나로 씁니다.
-- 소제목은 네 개이며 '마음의 위로' 같은 일반적인 제목 대신 이 일간과 오행에 맞춰 직접 짓습니다.
-- 순서: 타고난 성향과 이번 주에 지치기 쉬운 지점, ${tenGod}과 ${relationType}이 행운일에 뜻하는 것, 이 성향에 맞는 재물 습관, 작은 실천.
+- 소제목은 세 개이며 '마음의 위로' 같은 일반적인 제목 대신 이 일간과 오행에 맞춰 직접 짓습니다.
+- 순서: 타고난 성향과 이번 주에 지치기 쉬운 지점, ${tenGod}과 ${relationType}이 행운일에 뜻하는 것, 재물 습관과 작은 실천.
 - 모든 문단은 위의 값 하나 이상을 근거로 씁니다. "혼자 많은 짐을 짊어지고", "큰 횡재보다" 같이 누구에게나 맞는 문장은 쓰지 않습니다.
 - 색상과 방향은 위에 적힌 것만 쓰고, 실천은 어울리는 행동에서 하나를 골라 구체적으로 씁니다.`;
 }
@@ -78,7 +78,7 @@ export default {
         messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt(body) }],
         chat_template_kwargs: { enable_thinking: false },
         temperature: 0.7,
-        max_tokens: 900,
+        max_tokens: 600,
       });
       return new Response(stream, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store" } });
     } catch (error) {
