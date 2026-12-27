@@ -1,6 +1,6 @@
 # App Review Notes (App Store Connect > App Review Information > Notes)
 
-1. Screen recording: attached file `<fill in file name>` — recorded on a physical iPhone with the latest iOS, from launch through input, AI consent, AI reading, number generation and the privacy screen. The app has no account, login, user-generated content or paid features.
+1. Screen recording: attached file `SajuLotto-demo.mov` — recorded on a physical iPhone with the latest iOS: launch, birth date input, AI consent, AI reading, number generation and share sheet. The privacy screen is reached from the link at the bottom of the first screen. The app has no account, login, user-generated content or paid features.
 
 2. Purpose and audience: An entertainment app for Korean adults interested in Saju (Korean Four Pillars). It calculates the user's own chart, explains this week's lucky day, and creates weekly just-for-fun number sets. It does not sell tickets, accept bets or claim to predict lottery results.
 
