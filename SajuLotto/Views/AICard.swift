@@ -26,13 +26,11 @@ struct AICard: View {
                 ProgressView("해석하는 중입니다")
                     .frame(maxWidth: .infinity, minHeight: 80)
             case .writing(let text):
-                Text(text)
-                    .lineSpacing(5)
+                ReadingText(text: text)
                 ProgressView()
                     .frame(maxWidth: .infinity)
             case .loaded(let text):
-                Text(text)
-                    .lineSpacing(5)
+                ReadingText(text: text)
                     .textSelection(.enabled)
                     .transition(.opacity)
                 Text("AI가 작성한 글이라 부정확할 수 있습니다.")
@@ -88,5 +86,37 @@ struct AICard: View {
             phase = .failed((error as? AIError)?.errorDescription ?? "AI 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.")
             onFinish(false)
         }
+    }
+}
+
+/// 풀이 글을 줄 단위로 나눠 소제목은 굵게, 글머리표 항목은 들여써서 보여준다.
+private struct ReadingText: View {
+    let text: String
+
+    private var lines: [String] {
+        text.split(separator: "\n")
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                if line.hasPrefix("•") {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text("•").accessibilityHidden(true)
+                        Text(line.dropFirst().trimmingCharacters(in: .whitespaces))
+                            .lineSpacing(5)
+                    }
+                    .padding(.leading, 12)
+                } else {
+                    Text(line)
+                        .fontWeight(.bold)
+                        .padding(.top, index == 0 ? 0 : 12)
+                        .accessibilityAddTraits(.isHeader)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
